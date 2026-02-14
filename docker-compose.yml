@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Serviço 1: Seu código Python
+  app:
+    build: .
+    ports:
+      - "8000:8000" # Mapeia a porta 8000 do container para a 8000 do seu Mac
+    environment:
+      - DYNAMODB_URL=http://dynamodb:8000 # O App vai conversar com o serviço abaixo
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=dummy
+      - AWS_SECRET_ACCESS_KEY=dummy
+    depends_on:
+      - dynamodb
+
+  # Serviço 2: O Banco de Dados DynamoDB Local (Imagem oficial da Amazon)
+  dynamodb:
+    image: amazon/dynamodb-local
+    ports:
+      - "8042:8000" # Usei 8042 no Mac pra não dar conflito, mas internamente é 8000
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ."
