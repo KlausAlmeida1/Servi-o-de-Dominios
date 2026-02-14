@@ -1,7 +1,6 @@
 # Domain Service API 🚀
 
 Microsserviço responsável pelo gerenciamento de Domínios e Budgets.
-Projeto desenvolvido como task de onboarding - Estágio GenAI.
 
 ## 🛠 Tech Stack
 - **Linguagem:** Python 3.9
